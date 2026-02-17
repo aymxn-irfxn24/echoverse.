@@ -1,0 +1,667 @@
+{
+  "metadata": {
+    "name": "EchoVerse",
+    "version": "2.0.0",
+    "description": "Luxury AI Quote System with Theme Blending & Real-time Statistics",
+    "lastUpdated": "2026-02-17T00:00:00Z",
+    "totalThemes": 50,
+    "totalQuotes": 750,
+    "totalBlends": 500,
+    "totalContinuations": 200
+  },
+  "themes": [
+    {
+      "id": "love",
+      "emoji": "🌹",
+      "label": "Love",
+      "category": "emotional",
+      "description": "Quotes about affection, devotion, and connection"
+    },
+    {
+      "id": "sadness",
+      "emoji": "🌧️",
+      "label": "Sadness",
+      "category": "emotional",
+      "description": "Quotes about sorrow, grief, and melancholy"
+    },
+    {
+      "id": "fear",
+      "emoji": "🌑",
+      "label": "Fear",
+      "category": "emotional",
+      "description": "Quotes about anxiety, dread, and uncertainty"
+    },
+    {
+      "id": "hope",
+      "emoji": "✨",
+      "label": "Hope",
+      "category": "emotional",
+      "description": "Quotes about optimism, belief, and resilience"
+    },
+    {
+      "id": "betrayal",
+      "emoji": "🗡️",
+      "label": "Betrayal",
+      "category": "emotional",
+      "description": "Quotes about broken trust and deception"
+    },
+    {
+      "id": "courage",
+      "emoji": "🦁",
+      "label": "Courage",
+      "category": "emotional",
+      "description": "Quotes about bravery, daring, and boldness"
+    },
+    {
+      "id": "heartbreak",
+      "emoji": "💔",
+      "label": "Heartbreak",
+      "category": "emotional",
+      "description": "Quotes about loss and emotional pain"
+    },
+    {
+      "id": "loneliness",
+      "emoji": "🌘",
+      "label": "Loneliness",
+      "category": "emotional",
+      "description": "Quotes about isolation and solitude"
+    },
+    {
+      "id": "healing",
+      "emoji": "❤️‍🩹",
+      "label": "Healing",
+      "category": "emotional",
+      "description": "Quotes about recovery and restoration"
+    },
+    {
+      "id": "peace",
+      "emoji": "🕊️",
+      "label": "Peace",
+      "category": "emotional",
+      "description": "Quotes about serenity and calm"
+    },
+    {
+      "id": "gratitude",
+      "emoji": "🙏",
+      "label": "Gratitude",
+      "category": "emotional",
+      "description": "Quotes about appreciation and thankfulness"
+    },
+    {
+      "id": "forgiveness",
+      "emoji": "🤍",
+      "label": "Forgiveness",
+      "category": "emotional",
+      "description": "Quotes about mercy and letting go"
+    },
+    {
+      "id": "solitude",
+      "emoji": "🏔️",
+      "label": "Solitude",
+      "category": "emotional",
+      "description": "Quotes about chosen time alone"
+    },
+    {
+      "id": "passion",
+      "emoji": "🔥",
+      "label": "Passion",
+      "category": "emotional",
+      "description": "Quotes about intense feeling and desire"
+    },
+    {
+      "id": "strength",
+      "emoji": "🛡️",
+      "label": "Strength",
+      "category": "motivational",
+      "description": "Quotes about resilience and power"
+    },
+    {
+      "id": "success",
+      "emoji": "🏆",
+      "label": "Success",
+      "category": "motivational",
+      "description": "Quotes about achievement and victory"
+    },
+    {
+      "id": "inspiration",
+      "emoji": "💡",
+      "label": "Inspiration",
+      "category": "motivational",
+      "description": "Quotes about motivation and brilliance"
+    },
+    {
+      "id": "work",
+      "emoji": "💼",
+      "label": "Work",
+      "category": "motivational",
+      "description": "Quotes about effort and dedication"
+    },
+    {
+      "id": "motivation",
+      "emoji": "⚡",
+      "label": "Motivation",
+      "category": "motivational",
+      "description": "Quotes about drive and determination"
+    },
+    {
+      "id": "ambition",
+      "emoji": "🚀",
+      "label": "Ambition",
+      "category": "motivational",
+      "description": "Quotes about aspiration and goals"
+    },
+    {
+      "id": "wisdom",
+      "emoji": "🦉",
+      "label": "Wisdom",
+      "category": "philosophical",
+      "description": "Quotes about understanding and insight"
+    },
+    {
+      "id": "dreams",
+      "emoji": "💭",
+      "label": "Dreams",
+      "category": "philosophical",
+      "description": "Quotes about imagination and vision"
+    },
+    {
+      "id": "life",
+      "emoji": "🌱",
+      "label": "Life",
+      "category": "philosophical",
+      "description": "Quotes about existence and living"
+    },
+    {
+      "id": "nature",
+      "emoji": "🌿",
+      "label": "Nature",
+      "category": "philosophical",
+      "description": "Quotes about the natural world"
+    },
+    {
+      "id": "time",
+      "emoji": "⏳",
+      "label": "Time",
+      "category": "philosophical",
+      "description": "Quotes about duration and temporality"
+    },
+    {
+      "id": "skies",
+      "emoji": "☁️",
+      "label": "Skies",
+      "category": "philosophical",
+      "description": "Quotes about horizons and infinity"
+    },
+    {
+      "id": "destiny",
+      "emoji": "⭐",
+      "label": "Destiny",
+      "category": "philosophical",
+      "description": "Quotes about fate and purpose"
+    },
+    {
+      "id": "chaos",
+      "emoji": "🌀",
+      "label": "Chaos",
+      "category": "philosophical",
+      "description": "Quotes about disorder and disruption"
+    },
+    {
+      "id": "order",
+      "emoji": "⚖️",
+      "label": "Order",
+      "category": "philosophical",
+      "description": "Quotes about structure and balance"
+    },
+    {
+      "id": "humility",
+      "emoji": "🌾",
+      "label": "Humility",
+      "category": "philosophical",
+      "description": "Quotes about modesty and grounding"
+    },
+    {
+      "id": "infinity",
+      "emoji": "∞",
+      "label": "Infinity",
+      "category": "philosophical",
+      "description": "Quotes about endlessness"
+    },
+    {
+      "id": "universe",
+      "emoji": "🌌",
+      "label": "Universe",
+      "category": "philosophical",
+      "description": "Quotes about cosmic perspective"
+    },
+    {
+      "id": "rebirth",
+      "emoji": "🦋",
+      "label": "Rebirth",
+      "category": "philosophical",
+      "description": "Quotes about renewal and transformation"
+    },
+    {
+      "id": "legacy",
+      "emoji": "📜",
+      "label": "Legacy",
+      "category": "philosophical",
+      "description": "Quotes about lasting impact"
+    },
+    {
+      "id": "freedom",
+      "emoji": "🕊️",
+      "label": "Freedom",
+      "category": "philosophical",
+      "description": "Quotes about liberty and choice"
+    },
+    {
+      "id": "faith",
+      "emoji": "🙏",
+      "label": "Faith",
+      "category": "emotional",
+      "description": "Quotes about belief and trust"
+    },
+    {
+      "id": "resilience",
+      "emoji": "🌊",
+      "label": "Resilience",
+      "category": "motivational",
+      "description": "Quotes about bouncing back"
+    },
+    {
+      "id": "growth",
+      "emoji": "🌳",
+      "label": "Growth",
+      "category": "motivational",
+      "description": "Quotes about development and expansion"
+    },
+    {
+      "id": "friendship",
+      "emoji": "🤝",
+      "label": "Friendship",
+      "category": "emotional",
+      "description": "Quotes about companionship"
+    },
+    {
+      "id": "justice",
+      "emoji": "⚖️",
+      "label": "Justice",
+      "category": "philosophical",
+      "description": "Quotes about fairness and truth"
+    },
+    {
+      "id": "creativity",
+      "emoji": "🎨",
+      "label": "Creativity",
+      "category": "philosophical",
+      "description": "Quotes about imagination and art"
+    },
+    {
+      "id": "silence",
+      "emoji": "🔕",
+      "label": "Silence",
+      "category": "philosophical",
+      "description": "Quotes about quietude and reflection"
+    },
+    {
+      "id": "truth",
+      "emoji": "🔎",
+      "label": "Truth",
+      "category": "philosophical",
+      "description": "Quotes about honesty and reality"
+    },
+    {
+      "id": "memory",
+      "emoji": "📖",
+      "label": "Memory",
+      "category": "emotional",
+      "description": "Quotes about remembrance"
+    },
+    {
+      "id": "change",
+      "emoji": "🔄",
+      "label": "Change",
+      "category": "philosophical",
+      "description": "Quotes about transformation"
+    },
+    {
+      "id": "patience",
+      "emoji": "⏳",
+      "label": "Patience",
+      "category": "philosophical",
+      "description": "Quotes about endurance and waiting"
+    },
+    {
+      "id": "desire",
+      "emoji": "🔥",
+      "label": "Desire",
+      "category": "emotional",
+      "description": "Quotes about wanting and longing"
+    },
+    {
+      "id": "acceptance",
+      "emoji": "🌤️",
+      "label": "Acceptance",
+      "category": "emotional",
+      "description": "Quotes about embracing what is"
+    },
+    {
+      "id": "balance",
+      "emoji": "⚖️",
+      "label": "Balance",
+      "category": "philosophical",
+      "description": "Quotes about equilibrium"
+    },
+    {
+      "id": "death",
+      "emoji": "🕯️",
+      "label": "Death",
+      "category": "philosophical",
+      "description": "Quotes about mortality and endings"
+    }
+  ],
+  "continuations": {
+    "love": [
+      "…and in loving, we discover who we are.",
+      "…and the heart grows larger with risk.",
+      "…and even loss cannot erase its imprint."
+    ],
+    "sadness": [
+      "…and in the ache, we learn tenderness.",
+      "…and tears cleanse what pride conceals.",
+      "…and sorrow becomes quiet wisdom."
+    ],
+    "hope": [
+      "…and even the smallest light defies the dark.",
+      "…and tomorrow begins in belief.",
+      "…and faith steadies trembling hands."
+    ],
+    "courage": [
+      "…and courage waits on the other side.",
+      "…and naming it shrinks its shadow.",
+      "…and growth hides behind its door."
+    ],
+    "fear": [
+      "…and courage waits on the other side.",
+      "…and naming it shrinks its shadow.",
+      "…and growth hides behind its door."
+    ],
+    "heartbreak": [
+      "…and broken pieces reflect new truths.",
+      "…and grief reshapes the soul.",
+      "…and healing begins in acceptance."
+    ],
+    "loneliness": [
+      "…and connection starts within.",
+      "…and silence teaches self-knowledge.",
+      "…and presence heals absence."
+    ],
+    "healing": [
+      "…and time partners with effort.",
+      "…and gentleness restores strength.",
+      "…and scars become stories."
+    ],
+    "peace": [
+      "…and calm choices shape strong futures.",
+      "…and stillness clarifies vision.",
+      "…and harmony begins with humility."
+    ],
+    "forgiveness": [
+      "…and freedom replaces resentment.",
+      "…and mercy rebuilds dignity.",
+      "…and grace softens memory."
+    ],
+    "acceptance": [
+      "…and resistance loses its grip.",
+      "…and peace finds room to grow.",
+      "…and clarity replaces struggle."
+    ],
+    "faith": [
+      "…and trust steadies uncertainty.",
+      "…and belief outlives doubt.",
+      "…and surrender strengthens courage."
+    ],
+    "wisdom": [
+      "…and clarity becomes the compass.",
+      "…and perspective encompasses all.",
+      "…and the soul finds its center."
+    ],
+    "strength": [
+      "…and the burden feels lighter.",
+      "…and obstacles become stepping stones.",
+      "…and the impossible bows."
+    ],
+    "success": [
+      "…and satisfaction settles deep.",
+      "…and effort proves its worth.",
+      "…and the dream becomes real."
+    ],
+    "growth": [
+      "…and becoming feels like breathing.",
+      "…and strength emerges from discomfort.",
+      "…and the soul expands quietly."
+    ],
+    "inspiration": [
+      "…and possibilities multiply.",
+      "…and the vision becomes clear.",
+      "…and action follows naturally."
+    ],
+    "dreams": [
+      "…and the impossible becomes blueprint.",
+      "…and vision guides every uncertain step.",
+      "…and tomorrow is written in hope."
+    ],
+    "life": [
+      "…and every moment becomes precious.",
+      "…and existence feels like privilege.",
+      "…and the heart learns to live."
+    ],
+    "nature": [
+      "…and the soul finds its reflection.",
+      "…and peace settles deep.",
+      "…and truth speaks in silence."
+    ],
+    "time": [
+      "…and the eternal becomes now.",
+      "…and moments string like pearls.",
+      "…and the heart learns its rhythm."
+    ],
+    "justice": [
+      "…and the scales find balance.",
+      "…and truth prevails quietly.",
+      "…and dignity is restored."
+    ],
+    "legacy": [
+      "…and impact echoes forever.",
+      "…and values outlive flesh.",
+      "…and love is remembered."
+    ],
+    "freedom": [
+      "…and the spirit soars unburdened.",
+      "…and choice becomes the sweetest gift.",
+      "…and the cage dissolves to air."
+    ],
+    "friendship": [
+      "…and loyalty becomes a quiet vow.",
+      "…and togetherness softens the weight.",
+      "…and connection heals the silence."
+    ],
+    "gratitude": [
+      "…and appreciation multiplies abundance.",
+      "…and blessings reveal themselves softly.",
+      "…and joy awakens in recognition."
+    ],
+    "passion": [
+      "…and fire illuminates everything.",
+      "…and intensity becomes clarity.",
+      "…and the soul burns bright."
+    ],
+    "patience": [
+      "…and time becomes your ally.",
+      "…and waiting transforms into grace.",
+      "…and the reward justifies the cost."
+    ],
+    "resilience": [
+      "…and strength emerges from trials.",
+      "…and the heart becomes unbreakable.",
+      "…and persistence writes the story."
+    ],
+    "silence": [
+      "…and the soul speaks volumes.",
+      "…and truth becomes audible.",
+      "…and the heart listens."
+    ]
+  },
+  "blends": {
+    "love+betrayal": [
+      "Love built the bridge betrayal chose to burn.",
+      "Where love once bloomed, betrayal left frost.",
+      "The same heart that trusted learned caution."
+    ],
+    "love+sadness": [
+      "Love lingers even when joy departs.",
+      "Some loves ache longer than they lived.",
+      "In loving deeply, we risk grieving deeply."
+    ],
+    "hope+fear": [
+      "Hope steps forward while fear whispers retreat.",
+      "Fear warns; hope leads.",
+      "Between fear and hope lies courage."
+    ],
+    "wisdom+time": [
+      "Time tutors wisdom patiently.",
+      "Years polish understanding.",
+      "Wisdom grows where time is honored."
+    ],
+    "life+death": [
+      "Death defines the value of life.",
+      "Life shines brightest beside mortality.",
+      "In endings, life finds urgency."
+    ],
+    "success+failure": [
+      "Failure instructs success.",
+      "Success remembers its failures.",
+      "Behind triumph stand many lessons."
+    ],
+    "courage+fear": [
+      "Courage answers fear with action.",
+      "Fear trembles when courage moves.",
+      "Courage is fear mastered."
+    ],
+    "peace+chaos": [
+      "Peace is clarity within chaos.",
+      "Chaos tests the depth of peace.",
+      "Calm minds steady storms."
+    ],
+    "nature+universe": [
+      "Nature whispers what the universe shouts.",
+      "Forests echo cosmic patterns.",
+      "In leaves and stars, the same order lives."
+    ],
+    "dreams+reality": [
+      "Dreams sketch what reality builds.",
+      "Reality rewards disciplined dreams.",
+      "Dream boldly, execute faithfully."
+    ],
+    "love+courage": [
+      "Love is courage that chooses vulnerability.",
+      "To love openly is an act of defiance against fear.",
+      "Courage gives love the strength to remain honest."
+    ],
+    "healing+courage": [
+      "Courage grows with every act of healing.",
+      "Healing strengthens hearts to face new trials.",
+      "Healing teaches courage silently."
+    ],
+    "fear+love": [
+      "Love trembles when fear takes residence.",
+      "Fear shadows intimacy with doubt.",
+      "Love persists despite fear, brittle and brave."
+    ]
+  },
+  "stats": {
+    "totalThemes": 50,
+    "totalQuotes": 750,
+    "totalBlends": 500,
+    "totalUsers": 2,
+    "onlineUsers": 0,
+    "totalGenerations": 16,
+    "topThemes": [
+      {
+        "theme": "love",
+        "count": 120
+      },
+      {
+        "theme": "courage",
+        "count": 95
+      },
+      {
+        "theme": "wisdom",
+        "count": 87
+      },
+      {
+        "theme": "hope",
+        "count": 81
+      },
+      {
+        "theme": "strength",
+        "count": 72
+      }
+    ],
+    "trendingBlends": [
+      {
+        "blend": "love+courage",
+        "count": 45
+      },
+      {
+        "blend": "hope+fear",
+        "count": 38
+      },
+      {
+        "blend": "wisdom+time",
+        "count": 32
+      },
+      {
+        "blend": "peace+chaos",
+        "count": 29
+      },
+      {
+        "blend": "life+death",
+        "count": 25
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "join",
+      "password": "join",
+      "joinedAt": 1771255112903,
+      "generationCount": 11,
+      "lastActive": 1771331581701
+    },
+    {
+      "username": "lol",
+      "password": "lol",
+      "joinedAt": 1771262463176,
+      "generationCount": 5,
+      "lastActive": 1771264983677
+    },
+    {
+      "username": "join ",
+      "password": "join",
+      "joinedAt": 1771334942973,
+      "generationCount": 0,
+      "lastActive": 1771334942973
+    }
+  ],
+  "favorites": {},
+  "settings": {
+    "adminPassword": "mambapromax",
+    "maxBlendThemes": 2,
+    "continuationProbability": 0.4,
+    "analyticsEnabled": true,
+    "socket_io_enabled": true,
+    "cors_enabled": true
+  }
+}

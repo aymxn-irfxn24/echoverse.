@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoVerse</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- React -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.5/babel.min.js"></script>
+    
+    <!-- Socket.io Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Dark Theme */
+            --dark-bg: #0F0F0F;
+            --dark-surface: #1A1A1A;
+            --dark-surface-soft: #222222;
+            --dark-text: #FFFFFF;
+            --dark-text-soft: #CCCCCC;
+            --dark-text-subtle: #888888;
+            --dark-accent: #C5A05E;
+            --dark-accent-soft: rgba(197, 160, 94, 0.15);
+            --dark-border: #2A2A2A;
+            
+            /* Light Theme */
+            --light-bg: #F5F1E8;
+            --light-surface: #FFFFFF;
+            --light-surface-soft: #FAF7F2;
+            --light-text: #1E1B18;
+            --light-text-soft: #5E554C;
+            --light-text-subtle: #9E958C;
+            --light-accent: #6D2E3A;
+            --light-accent-soft: rgba(109, 46, 58, 0.08);
+            --light-border: #E5DDD2;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            
+            /* Radius */
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+            
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color 0.2s ease;
+        }
+
+        body.dark {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        body.light {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+
+        /* Intro */
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--dark-bg);
+            transition: opacity 0.8s ease;
+        }
+
+        .intro-content {
+            text-align: center;
+        }
+
+        .intro-line {
+            margin: 0.5rem 0;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .intro-line:nth-child(1) { animation-delay: 0.2s; }
+        .intro-line:nth-child(2) { animation-delay: 0.9s; }
+        .intro-line:nth-child(3) { animation-delay: 1.6s; }
+        .intro-line:nth-child(4) { animation-delay: 2.3s; }
+
+        .intro-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--dark-accent);
+        }
+
+        .intro-text.small {
+            font-size: 1.5rem;
+            color: var(--dark-text-soft);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid;
+            padding: 0.75rem 2rem;
+        }
+
+        .dark .header {
+            background-color: rgba(15, 15, 15, 0.8);
+            border-color: var(--dark-border);
+        }
+
+        .light .header {
+            background-color: rgba(245, 241, 232, 0.8);
+            border-color: var(--light-border);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .logo-mark {
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-style: italic;
+            padding-right: 1rem;
+            border-right: 1px solid;
+            line-height: 1;
+        }
+
+        .dark .logo-mark {
+            color: var(--dark-accent);
+            border-color: var(--dark-accent-soft);
+        }
+
+        .light .logo-mark {
+            color: var(--light-accent);
+            border-color: var(--light-accent-soft);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-the {
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .logo-name {
+            font-size: 0.9rem;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .dark .logo-the, .dark .logo-name {
+            color: var(--dark-accent);
+        }
+
+        .light .logo-the, .light .logo-name {
+            color: var(--light-accent);
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .stat-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--dark-accent);
+            box-shadow: 0 0 10px var(--dark-accent);
+            animation: pulse 2s infinite;
+        }
+
+        .light .stat-dot {
+            background: var(--light-accent);
+            box-shadow: 0 0 10px var(--light-accent);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .dark .stat-item {
+            color: var(--dark-text-soft);
+        }
+
+        .light .stat-item {
+            color: var(--light-text-soft);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-button {
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            color: var(--dark-text-soft);
+            transition: var(--transition);
+        }
+
+        .light .icon-button {
+            color: var(--light-text-soft);
+        }
+
+        .icon-button:hover {
+            background-color: var(--dark-accent-soft);
+            color: var(--dark-accent);
+        }
+
+        .light .icon-button:hover {
+            background-color: var(--light-accent-soft);
+            color: var(--light-accent);
+        }
+
+        /* Main */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Two Column */
+        .two-column {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid;
+        }
+
+        .dark .mode-toggle {
+            border-color: var(--dark-border);
+        }
+
+        .light .mode-toggle {
+            border-color: var(--light-border);
+        }
+
+        .mode-button {
+            background: none;
+            border: none;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+        }
+
+        .mode-button.active {
+            border-bottom-color: var(--dark-accent);
+            color: var(--dark-accent);
+        }
+
+        .light .mode-button.active {
+            border-bottom-color: var(--light-accent);
+            color: var(--light-accent);
+        }
+
+        .dark .mode-button:not(.active) {
+            color: var(--dark-text-subtle);
+        }
+
+        .light .mode-button:not(.active) {
+            color: var(--light-text-subtle);
+        }
+
+        /* Theme Grid */
+        .theme-section {
+            margin-bottom: 2rem;
+        }
+
+        .theme-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid;
+        }
+
+        .dark .theme-header {
+            color: var(--dark-accent);
+            border-color: var(--dark-accent-soft);
+        }
+
+        .light .theme-header {
+            color: var(--light-accent);
+            border-color: var(--light-accent-soft);
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .theme-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.75rem 0.25rem;
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-text-soft);
+        }
+
+        .light .theme-button {
+            background: var(--light-surface);
+            border-color: var(--light-border);
+            color: var(--light-text-soft);
+        }
+
+        .theme-button:hover {
+            transform: translateY(-2px);
+            border-color: var(--dark-accent);
+            background: var(--dark-accent-soft);
+            color: var(--dark-accent);
+        }
+
+        .light .theme-button:hover {
+            border-color: var(--light-accent);
+            background: var(--light-accent-soft);
+            color: var(--light-accent);
+        }
+
+        .theme-button.selected {
+            border-color: var(--dark-accent);
+            background: var(--dark-accent-soft);
+            color: var(--dark-accent);
+        }
+
+        .light .theme-button.selected {
+            border-color: var(--light-accent);
+            background: var(--light-accent-soft);
+            color: var(--light-accent);
+        }
+
+        .theme-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .theme-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Generate Card */
+        .generate-card {
+            position: sticky;
+            top: 100px;
+            padding: 2rem;
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .light .generate-card {
+            background: var(--light-surface);
+            border-color: var(--light-border);
+        }
+
+        .generate-icon {
+            margin-bottom: 1.5rem;
+            color: var(--dark-accent);
+            font-size: 2rem;
+        }
+
+        .light .generate-icon {
+            color: var(--light-accent);
+        }
+
+        .generate-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .generate-description {
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            color: var(--dark-text-soft);
+        }
+
+        .light .generate-description {
+            color: var(--light-text-soft);
+        }
+
+        .generate-button {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 400;
+        }
+
+        .generate-button.primary {
+            background: var(--dark-accent);
+            color: var(--dark-bg);
+        }
+
+        .light .generate-button.primary {
+            background: var(--light-accent);
+            color: white;
+        }
+
+        .generate-button.outline {
+            background: transparent;
+            border: 1px solid var(--dark-accent);
+            color: var(--dark-accent);
+        }
+
+        .light .generate-button.outline {
+            border-color: var(--light-accent);
+            color: var(--light-accent);
+        }
+
+        .generate-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .generate-button:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(197, 160, 94, 0.2);
+        }
+
+        .hint-text {
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            color: var(--dark-text-subtle);
+            font-style: italic;
+        }
+
+        /* Quote Card */
+        .quote-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-lg);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .light .quote-card {
+            background: var(--light-surface);
+            border-color: var(--light-border);
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            line-height: 1.5;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            min-height: 120px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: var(--dark-accent);
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+        }
+
+        .light .typing-cursor {
+            background: var(--light-accent);
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .quote-continuation {
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px dashed;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .dark .quote-continuation {
+            color: var(--dark-accent);
+            border-color: var(--dark-accent-soft);
+        }
+
+        .light .quote-continuation {
+            color: var(--light-accent);
+            border-color: var(--light-accent-soft);
+        }
+
+        .quote-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid;
+        }
+
+        .dark .quote-footer {
+            border-color: var(--dark-border);
+        }
+
+        .light .quote-footer {
+            border-color: var(--light-border);
+        }
+
+        .quote-author {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--dark-accent);
+        }
+
+        .light .quote-author {
+            color: var(--light-accent);
+        }
+
+        .quote-theme {
+            font-size: 0.7rem;
+            color: var(--dark-text-soft);
+        }
+
+        .light .quote-theme {
+            color: var(--light-text-soft);
+        }
+
+        .quote-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .quote-button {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-full);
+            color: var(--dark-text-soft);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .light .quote-button {
+            border-color: var(--light-border);
+            color: var(--light-text-soft);
+        }
+
+        .quote-button:hover {
+            border-color: var(--dark-accent);
+            background: var(--dark-accent-soft);
+            color: var(--dark-accent);
+        }
+
+        .light .quote-button:hover {
+            border-color: var(--light-accent);
+            background: var(--light-accent-soft);
+            color: var(--light-accent);
+        }
+
+        .quote-button.primary {
+            background: var(--dark-accent);
+            border-color: var(--dark-accent);
+            color: var(--dark-bg);
+        }
+
+        .light .quote-button.primary {
+            background: var(--light-accent);
+            border-color: var(--light-accent);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid;
+            margin-top: auto;
+        }
+
+        .dark .footer {
+            border-color: var(--dark-border);
+        }
+
+        .light .footer {
+            border-color: var(--light-border);
+        }
+
+        .footer-content {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--dark-accent);
+        }
+
+        .light .footer-logo {
+            color: var(--light-accent);
+        }
+
+        .footer-tagline {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--dark-text-subtle);
+        }
+
+        .light .footer-tagline {
+            color: var(--light-text-subtle);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.7rem;
+        }
+
+        .footer-link {
+            color: var(--dark-text-soft);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .light .footer-link {
+            color: var(--light-text-soft);
+        }
+
+        .footer-link:hover {
+            color: var(--dark-accent);
+        }
+
+        .light .footer-link:hover {
+            color: var(--light-accent);
+        }
+
+        .footer-divider {
+            color: var(--dark-text-subtle);
+        }
+
+        .footer-admin {
+            background: none;
+            border: none;
+            padding: 0.25rem 0.75rem;
+            color: var(--dark-text-subtle);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: var(--radius-full);
+        }
+
+        .footer-admin:hover {
+            background: var(--dark-accent-soft);
+            color: var(--dark-accent);
+        }
+
+        .light .footer-admin:hover {
+            background: var(--light-accent-soft);
+            color: var(--light-accent);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-lg);
+            animation: fadeInUp 0.2s ease;
+        }
+
+        .light .modal {
+            background: var(--light-surface);
+            border-color: var(--light-border);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--dark-accent);
+        }
+
+        .light .modal-title {
+            color: var(--light-accent);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--dark-text-soft);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--dark-accent-soft);
+            color: var(--dark-accent);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-stat {
+            text-align: center;
+        }
+
+        .modal-stat-value {
+            font-size: 1.8rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--dark-accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .light .modal-stat-value {
+            color: var(--light-accent);
+        }
+
+        .modal-stat-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--dark-text-subtle);
+        }
+
+        .modal-users {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-md);
+        }
+
+        .modal-user {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .modal-user:last-child {
+            border-bottom: none;
+        }
+
+        .modal-user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-user-name {
+            font-size: 0.9rem;
+        }
+
+        .modal-user-stats {
+            font-size: 0.7rem;
+            color: var(--dark-text-soft);
+        }
+
+        .modal-user-time {
+            font-size: 0.65rem;
+            color: var(--dark-text-subtle);
+        }
+
+        /* Auth */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 360px;
+            padding: 2rem;
+            background: var(--dark-surface);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-lg);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--dark-accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .auth-sub {
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--dark-text-soft);
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            border-bottom: 1px solid var(--dark-border);
+            padding-bottom: 0.75rem;
+        }
+
+        .auth-tab {
+            background: none;
+            border: none;
+            padding: 0.25rem 0;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: var(--dark-text-subtle);
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .auth-tab.active {
+            color: var(--dark-accent);
+            border-bottom-color: var(--dark-accent);
+        }
+
+        .auth-field {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-icon {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-text-subtle);
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 0.75rem 0 0.75rem 2rem;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--dark-border);
+            color: var(--dark-text);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-bottom-color: var(--dark-accent);
+        }
+
+        .auth-error {
+            color: #CF4444;
+            font-size: 0.75rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: rgba(207, 68, 68, 0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark-accent);
+            border: none;
+            border-radius: var(--radius-full);
+            color: var(--dark-bg);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(197, 160, 94, 0.2);
+        }
+
+        .auth-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .auth-button.secondary {
+            background: transparent;
+            border: 1px solid var(--dark-accent);
+            color: var(--dark-accent);
+        }
+
+        /* Loading */
+        .loading-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        .loading-item {
+            height: 80px;
+            background: var(--dark-surface);
+            border-radius: var(--radius-md);
+            animation: shimmer 1.5s infinite;
+            opacity: 0.3;
+        }
+
+        .light .loading-item {
+            background: var(--light-surface);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @media (max-width: 900px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-stats {
+                display: none;
+            }
+        }
+
+        /* Simple Icons */
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+        }
+    </style>
+</head>
+<body class="dark">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+
+        // API Client - REAL API CALLS to your server
+        const api = {
+            async post(endpoint, data) {
+                const res = await fetch(`/api${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const json = await res.json();
+                if (!res.ok) throw new Error(json.error || 'Request failed');
+                return json;
+            },
+            async get(endpoint) {
+                const res = await fetch(`/api${endpoint}`);
+                return await res.json();
+            }
+        };
+
+        // Simple Icons
+        const Icons = {
+            Sun: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            ),
+            Moon: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            ),
+            Star: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+            ),
+            Heart: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+            ),
+            Zap: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+            ),
+            Feather: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>
+                </svg>
+            ),
+            X: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            ),
+            Lock: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+            ),
+            User: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+            ),
+            LogOut: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            ),
+            GitMerge: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>
+                </svg>
+            ),
+            CornerDownRight: () => (
+                <svg className="icon" viewBox="0 0 24 24">
+                    <polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>
+                </svg>
+            ),
+            ExternalLink: () => (
+                <svg className="icon" viewBox="0 0 24 24" width="14" height="14">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+            )
+        };
+
+        // Intro Component
+        const Intro = ({ onComplete }) => {
+            const [opacity, setOpacity] = useState(1);
+            
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setOpacity(0);
+                    setTimeout(onComplete, 800);
+                }, 3000);
+                return () => clearTimeout(timer);
+            }, []);
+
+            return (
+                <div className="intro-overlay" style={{ opacity }}>
+                    <div className="intro-content">
+                        <div className="intro-line"><div className="intro-text small">Silence hums.</div></div>
+                        <div className="intro-line"><div className="intro-text small">Thoughts awaken.</div></div>
+                        <div className="intro-line"><div className="intro-text small">Every echo tells a story.</div></div>
+                        <div className="intro-line"><div className="intro-text">EchoVerse.</div></div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Auth Component - REAL REGISTER/LOGIN
+        const Auth = ({ onAuthSuccess }) => {
+            const [isLogin, setIsLogin] = useState(true);
+            const [username, setUsername] = useState('');
+            const [password, setPassword] = useState('');
+            const [error, setError] = useState('');
+            const [loading, setLoading] = useState(false);
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setError('');
+                setLoading(true);
+                
+                try {
+                    const endpoint = isLogin ? '/login' : '/register';
+                    const user = await api.post(endpoint, { username, password });
+                    
+                    // Store in localStorage ONLY for session persistence
+                    // But users are stored on server in database.json
+                    localStorage.setItem('echoverse_user', JSON.stringify(user));
+                    
+                    onAuthSuccess(user);
+                } catch (err) {
+                    setError(err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            return (
+                <div className="auth-container">
+                    <div className="auth-card">
+                        <div className="auth-header">
+                            <div className="auth-logo">EV</div>
+                            <div className="auth-sub">The EchoVerse</div>
+                        </div>
+
+                        <div className="auth-tabs">
+                            <button className={`auth-tab ${isLogin ? 'active' : ''}`} onClick={() => setIsLogin(true)}>Sign In</button>
+                            <button className={`auth-tab ${!isLogin ? 'active' : ''}`} onClick={() => setIsLogin(false)}>Join</button>
+                        </div>
+
+                        <form onSubmit={handleSubmit}>
+                            <div className="auth-field">
+                                <span className="auth-icon"><Icons.User /></span>
+                                <input className="auth-input" placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} required />
+                            </div>
+                            <div className="auth-field">
+                                <span className="auth-icon"><Icons.Lock /></span>
+                                <input type="password" className="auth-input" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required />
+                            </div>
+                            
+                            {error && <div className="auth-error">{error}</div>}
+
+                            <button type="submit" className="auth-button" disabled={loading}>
+                                {loading ? 'Please wait...' : (isLogin ? 'Continue' : 'Create Account')}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+
+        // Loading Skeleton
+        const LoadingSkeleton = () => (
+            <div className="loading-grid">
+                {[...Array(10)].map((_, i) => <div key={i} className="loading-item" />)}
+            </div>
+        );
+
+        // Theme Selector
+        const ThemeSelector = ({ themes, selectedTheme, onSelect, isBlend, selectedThemes, onBlendSelect }) => {
+            const categories = ['emotional', 'motivational', 'philosophical'];
+            
+            const getIcon = (themeId) => {
+                // Just return the emoji from the theme data
+                const theme = themes.find(t => t.id === themeId);
+                return theme?.icon || '•';
+            };
+
+            return (
+                <>
+                    {categories.map(category => {
+                        const categoryThemes = themes.filter(t => t.category === category);
+                        if (categoryThemes.length === 0) return null;
+                        
+                        return (
+                            <div key={category} className="theme-section">
+                                <h3 className="theme-header">{category.charAt(0).toUpperCase() + category.slice(1)}</h3>
+                                <div className="theme-grid">
+                                    {categoryThemes.map(theme => {
+                                        const isSelected = isBlend ? selectedThemes.includes(theme.id) : selectedTheme === theme.id;
+                                        return (
+                                            <button
+                                                key={theme.id}
+                                                className={`theme-button ${isSelected ? 'selected' : ''}`}
+                                                onClick={() => isBlend ? onBlendSelect(theme.id) : onSelect(theme.id)}
+                                            >
+                                                <span className="theme-icon">{theme.icon}</span>
+                                                <span className="theme-label">{theme.label}</span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </>
+            );
+        };
+
+        // Quote Display
+        const QuoteDisplay = ({ quote, continuations, onReset }) => {
+            const [displayText, setDisplayText] = useState('');
+            const [isTyping, setIsTyping] = useState(true);
+            const [showContinuation, setShowContinuation] = useState(false);
+            const [currentContinuation, setCurrentContinuation] = useState('');
+            const [copied, setCopied] = useState(false);
+
+            useEffect(() => {
+                let i = 0;
+                setDisplayText('');
+                setIsTyping(true);
+                setShowContinuation(false);
+                
+                const timer = setInterval(() => {
+                    if (i < quote.text.length) {
+                        setDisplayText(quote.text.substring(0, i + 1));
+                        i++;
+                    } else {
+                        setIsTyping(false);
+                        clearInterval(timer);
+                    }
+                }, 20);
+                
+                return () => clearInterval(timer);
+            }, [quote]);
+
+            const handleContinue = () => {
+                if (showContinuation) {
+                    setShowContinuation(false);
+                } else if (continuations?.length > 0) {
+                    setCurrentContinuation(continuations[Math.floor(Math.random() * continuations.length)]);
+                    setShowContinuation(true);
+                }
+            };
+
+            const handleCopy = () => {
+                navigator.clipboard.writeText(`"${quote.text}" — EchoVerse AI`);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+
+            return (
+                <div className="quote-card">
+                    <div className="quote-text">
+                        "{displayText}"
+                        {isTyping && <span className="typing-cursor" />}
+                    </div>
+                    
+                    {showContinuation && (
+                        <div className="quote-continuation">
+                            <Icons.CornerDownRight />
+                            <span>{currentContinuation}</span>
+                        </div>
+                    )}
+                    
+                    <div className="quote-footer">
+                        <div>
+                            <div className="quote-author">EchoVerse AI</div>
+                            <div className="quote-theme">on {quote.theme}</div>
+                        </div>
+                        <div className="quote-actions">
+                            <button className="quote-button" onClick={handleCopy}>{copied ? 'Copied' : 'Copy'}</button>
+                            {continuations?.length > 0 && (
+                                <button className="quote-button" onClick={handleContinue} disabled={isTyping}>
+                                    {showContinuation ? 'Reset' : 'Continue'}
+                                </button>
+                            )}
+                            <button className="quote-button primary" onClick={onReset}>New</button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Admin Dashboard - SHOWS REAL USERS FROM SERVER
+        const AdminDashboard = ({ onClose, stats, users, onRefresh }) => {
+            return (
+                <div className="modal-overlay" onClick={onClose}>
+                    <div className="modal" onClick={e => e.stopPropagation()}>
+                        <div className="modal-header">
+                            <h3 className="modal-title">Admin Dashboard</h3>
+                            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                <button className="modal-close" onClick={onRefresh} title="Refresh">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M23 4v6h-6M1 20v-6h6" strokeWidth="2"/>
+                                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" strokeWidth="2"/>
+                                    </svg>
+                                </button>
+                                <button className="modal-close" onClick={onClose}><Icons.X /></button>
+                            </div>
+                        </div>
+                        <div className="modal-body">
+                            <div className="modal-stats">
+                                <div className="modal-stat">
+                                    <div className="modal-stat-value">{stats?.online || 0}</div>
+                                    <div className="modal-stat-label">Online Now</div>
+                                </div>
+                                <div className="modal-stat">
+                                    <div className="modal-stat-value">{stats?.totalUsers || 0}</div>
+                                    <div className="modal-stat-label">Total Users</div>
+                                </div>
+                                <div className="modal-stat">
+                                    <div className="modal-stat-value">{stats?.totalQuotes || 0}</div>
+                                    <div className="modal-stat-label">Quotes</div>
+                                </div>
+                            </div>
+                            <div className="modal-users">
+                                {users?.length > 0 ? users.map(user => (
+                                    <div key={user.username} className="modal-user">
+                                        <div className="modal-user-info">
+                                            <Icons.User />
+                                            <span className="modal-user-name">{user.username}</span>
+                                        </div>
+                                        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                                            <span className="modal-user-stats">{user.generationCount || 0} quotes</span>
+                                            <span className="modal-user-time">
+                                                {new Date(user.lastActive).toLocaleTimeString()}
+                                            </span>
+                                        </div>
+                                    </div>
+                                )) : (
+                                    <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--dark-text-soft)' }}>
+                                        No users yet. Be the first to join!
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Main App
+        const App = () => {
+            const [state, setState] = useState('INTRO');
+            const [user, setUser] = useState(null);
+            const [quote, setQuote] = useState(null);
+            const [isDark, setIsDark] = useState(true);
+            const [isBlend, setIsBlend] = useState(false);
+            const [selectedTheme, setSelectedTheme] = useState('');
+            const [selectedThemes, setSelectedThemes] = useState([]);
+            const [showAdmin, setShowAdmin] = useState(false);
+            const [adminKey, setAdminKey] = useState('');
+            const [showAdminAuth, setShowAdminAuth] = useState(false);
+            const [loading, setLoading] = useState(true);
+            
+            // Data from server
+            const [themes, setThemes] = useState([]);
+            const [quotes, setQuotes] = useState({});
+            const [continuations, setContinuations] = useState({});
+            const [blends, setBlends] = useState({});
+            const [stats, setStats] = useState({ online: 0, totalQuotes: 0, totalUsers: 0 });
+            const [users, setUsers] = useState([]);
+            const [userStats, setUserStats] = useState({ generationCount: 0 });
+
+            // Load initial data
+            useEffect(() => {
+                const init = async () => {
+                    try {
+                        // Check for existing session
+                        const session = localStorage.getItem('echoverse_user');
+                        if (session) {
+                            const userData = JSON.parse(session);
+                            setUser(userData);
+                            setUserStats({ generationCount: userData.generationCount || 0 });
+                        }
+
+                        // Load quotes data from server
+                        const quotesData = await api.get('/quotes');
+                        setThemes(quotesData.themes || []);
+                        setQuotes(quotesData.quotes || {});
+                        setContinuations(quotesData.continuations || {});
+                        setBlends(quotesData.blends || {});
+
+                        // Load initial stats
+                        const adminData = await api.get('/admin');
+                        setStats(adminData.stats || { online: 0, totalQuotes: 0, totalUsers: 0 });
+                        setUsers(adminData.users || []);
+
+                        setLoading(false);
+                        
+                    // Don't override INTRO state here - let the intro play first
+                    // The intro will call onComplete which will use this session value
+                    } catch (error) {
+                        console.error('Failed to load initial data:', error);
+                        setLoading(false);
+                        setState('AUTH');
+                    }
+                };
+
+                init();
+
+                // Socket.io for real-time updates
+                const socket = io();
+                socket.on('stats_update', (data) => {
+                    setStats(data);
+                    // Refresh users list when stats update
+                    api.get('/admin').then(adminData => {
+                        setUsers(adminData.users || []);
+                    }).catch(console.error);
+                });
+
+                return () => socket.disconnect();
+            }, []);
+
+            useEffect(() => {
+                document.body.className = isDark ? 'dark' : 'light';
+            }, [isDark]);
+
+            const handleBlendSelect = (id) => {
+                if (selectedThemes.includes(id)) {
+                    setSelectedThemes(selectedThemes.filter(t => t !== id));
+                } else if (selectedThemes.length < 2) {
+                    setSelectedThemes([...selectedThemes, id]);
+                }
+            };
+
+            const handleGenerate = async () => {
+                if (isBlend && selectedThemes.length < 2) return;
+                if (!isBlend && !selectedTheme) return;
+
+                let text = '';
+                let themeDisplay = '';
+
+                if (isBlend) {
+                    const blendKey = selectedThemes.sort().join('+');
+                    const blendQuotes = blends[blendKey] || ["A unique fusion born of contrast."];
+                    text = blendQuotes[Math.floor(Math.random() * blendQuotes.length)];
+                    themeDisplay = selectedThemes.map(id => themes.find(t => t.id === id)?.label || id).join(' + ');
+                } else {
+                    const themeQuotes = quotes[selectedTheme] || ["The oracle is silent."];
+                    text = themeQuotes[Math.floor(Math.random() * themeQuotes.length)];
+                    themeDisplay = themes.find(t => t.id === selectedTheme)?.label || selectedTheme;
+                }
+
+                setQuote({
+                    text,
+                    theme: themeDisplay,
+                    themeId: isBlend ? selectedThemes[0] : selectedTheme
+                });
+
+                // Update quote count on server
+                if (user) {
+                    try {
+                        const updated = await api.post('/quote', { username: user.username });
+                        localStorage.setItem('echoverse_user', JSON.stringify(updated));
+                        setUser(updated);
+                        setUserStats({ generationCount: updated.generationCount });
+                    } catch (error) {
+                        console.error('Failed to update quote count:', error);
+                    }
+                }
+            };
+
+            const handleAdminAuth = async () => {
+    try {
+        const res = await fetch('/api/admin/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: adminKey })
+        });
+        const data = await res.json();
+        
+        if (res.ok) {
+            setShowAdminAuth(false);
+            setShowAdmin(true);
+            setAdminKey('');
+            
+            // Refresh admin data
+            const adminData = await api.get('/admin');
+            setStats(adminData.stats || { online: 0, totalQuotes: 0, totalUsers: 0 });
+            setUsers(adminData.users || []);
+        } else {
+            alert(data.error || 'Access denied');
+        }
+    } catch (error) {
+        alert('Authentication failed');
+    }
+};
+
+            const refreshAdminData = async () => {
+                try {
+                    const adminData = await api.get('/admin');
+                    setStats(adminData.stats || { online: 0, totalQuotes: 0, totalUsers: 0 });
+                    setUsers(adminData.users || []);
+                } catch (error) {
+                    console.error('Failed to refresh admin data:', error);
+                }
+            };
+
+            if (state === 'INTRO') {
+                return <Intro onComplete={() => setState(user ? 'MAIN' : 'AUTH')} />;
+            }
+
+            if (state === 'AUTH') {
+                return <Auth onAuthSuccess={async (u) => {
+                    setUser(u);
+                    setUserStats({ generationCount: u.generationCount || 0 });
+                    
+                    // Refresh admin data after new user joins
+                    try {
+                        const adminData = await api.get('/admin');
+                        setStats(adminData.stats || { online: 0, totalQuotes: 0, totalUsers: 0 });
+                        setUsers(adminData.users || []);
+                    } catch (error) {
+                        console.error('Failed to refresh admin data:', error);
+                    }
+                    
+                    setState('MAIN');
+                }} />;
+            }
+
+            return (
+                <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+                    {/* Header */}
+                    <header className="header">
+                        <div className="header-content">
+                            <div className="logo">
+                                <span className="logo-mark">EV</span>
+                                <div className="logo-text">
+                                    <span className="logo-the">THE</span>
+                                    <span className="logo-name">ECHOVERSE</span>
+                                </div>
+                            </div>
+                            <div className="header-stats">
+                                <div className="stat-item"><span className="stat-dot" />{stats.online} online</div>
+                                <div className="stat-item">{userStats.generationCount} quotes</div>
+                            </div>
+                            <div className="header-actions">
+                                <button className="icon-button" onClick={() => setIsDark(!isDark)}>
+                                    {isDark ? <Icons.Sun /> : <Icons.Moon />}
+                                </button>
+                                {user && (
+                                    <button className="icon-button" onClick={() => {
+                                        localStorage.removeItem('echoverse_user');
+                                        setUser(null);
+                                        setState('AUTH');
+                                    }}>
+                                        <Icons.LogOut />
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Main */}
+                    <main className="main-content">
+                        {quote ? (
+                            <QuoteDisplay 
+                                quote={quote}
+                                continuations={continuations[quote.themeId]}
+                                onReset={() => setQuote(null)}
+                            />
+                        ) : (
+                            <div className="two-column">
+                                <div>
+                                    <div className="mode-toggle">
+                                        <button className={`mode-button ${!isBlend ? 'active' : ''}`} onClick={() => setIsBlend(false)}>Single</button>
+                                        <button className={`mode-button ${isBlend ? 'active' : ''}`} onClick={() => setIsBlend(true)}>Blend</button>
+                                    </div>
+                                    {loading ? <LoadingSkeleton /> : (
+                                        <ThemeSelector
+                                            themes={themes}
+                                            selectedTheme={selectedTheme}
+                                            onSelect={setSelectedTheme}
+                                            isBlend={isBlend}
+                                            selectedThemes={selectedThemes}
+                                            onBlendSelect={handleBlendSelect}
+                                        />
+                                    )}
+                                </div>
+                                <div>
+                                    <div className="generate-card">
+                                        <div className="generate-icon">{isBlend ? <Icons.GitMerge /> : <Icons.Star />}</div>
+                                        <h2 className="generate-title">{isBlend ? 'Hybrid' : 'Classic'}</h2>
+                                        <p className="generate-description">
+                                            {isBlend ? 'Select two themes to blend' : 'Choose a theme for wisdom'}
+                                        </p>
+                                        <button
+                                            className={`generate-button ${isBlend ? 'outline' : 'primary'}`}
+                                            onClick={handleGenerate}
+                                            disabled={isBlend ? selectedThemes.length < 2 : !selectedTheme}
+                                        >
+                                            Generate
+                                        </button>
+                                        {isBlend && selectedThemes.length === 1 && (
+                                            <p className="hint-text">Select one more theme</p>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Footer */}
+                    <footer className="footer">
+                        <div className="footer-content">
+                            <div className="footer-logo">EchoVerse</div>
+                            <div className="footer-tagline">AI-Powered Quote Generation</div>
+                            <div className="footer-links">
+                                <a href="#" className="footer-link">Collab with @ruinedbyroses_</a>
+                                <span className="footer-divider">✦</span>
+                                <a href="#" className="footer-link">Follow @the.echoverseai</a>
+                            </div>
+                            <button className="footer-admin" onClick={() => setShowAdminAuth(true)}>Admin Access</button>
+                        </div>
+                    </footer>
+
+                    {/* Admin Auth Modal */}
+                    {showAdminAuth && (
+                        <div className="modal-overlay">
+                            <div className="modal" style={{ maxWidth: '350px' }}>
+                                <div className="modal-header">
+                                    <h3 className="modal-title">Admin Access</h3>
+                                    <button className="modal-close" onClick={() => setShowAdminAuth(false)}><Icons.X /></button>
+                                </div>
+                                <div className="modal-body">
+                                    <input
+                                        type="password"
+                                        className="auth-input"
+                                        placeholder="Enter master key"
+                                        value={adminKey}
+                                        onChange={e => setAdminKey(e.target.value)}
+                                        style={{ marginBottom: '1rem' }}
+                                        onKeyPress={e => e.key === 'Enter' && handleAdminAuth()}
+                                    />
+                                    <button className="auth-button" onClick={handleAdminAuth}>
+                                        Unlock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                                        {/* Admin Dashboard - SHOWS REAL USERS */}
+                    {showAdmin && (
+                        <AdminDashboard 
+                            onClose={() => setShowAdmin(false)}
+                            stats={stats}
+                            users={users}
+                            onRefresh={refreshAdminData}
+                        />
+                    )}
+                </div>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
